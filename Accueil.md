@@ -2,6 +2,7 @@
 
 ### Capteurs
 - [Capteur de Tension](https://github.com/veluqac/capteurs/wiki/Capteur-de-tension)
+- [Capteur de Courant](https://github.com/veluqac/capteurs/wiki/Capteurs-de-courant)
 
 ### Microcontrôleur
  #### Adafruit
