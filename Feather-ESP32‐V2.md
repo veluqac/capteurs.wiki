@@ -15,3 +15,10 @@ Le Feather ESP32 V2 est une carte de développement compacte et puissante basée
 | Connecteur LiPo | JST-PH 2 mm avec recharge automatique |
 | Dimensions | 51 x 23 mm |
 
+### Raison de son utilisation dans le projet
+
+Le feather ESP32-V2 comporte plusieurs fonctionnalité qui le rendent avantageux dans ce cas de figure: 
+- Son module Wi-Fi peut se connecter aux réseaux qui utilise WPA2 Enterprise.
+- Il peut utiliser le protocole I2C (protocole largement utiliser par les capteurs d'adafruit).
+- Il possède un mode deep-sleep qui limite sa consommation d'énergie.
+
