@@ -1,1 +1,17 @@
-### fonctionnement
+Le Feather ESP32 V2 est une carte de développement compacte et puissante basée sur un ESP32-WROOM-32. Elle s’inscrit dans l’écosystème Feather d’Adafruit, compatible avec une large gamme de FeatherWings pour une extension rapide.
+
+### Caractéristiques techniques
+| Élément | Détail |
+| -------- | ------- |
+| Architecture | Dual-core Xtensa LX6, 32-bit, jusqu’à 240 MHz |
+| RAM | 520 Ko de SRAM |
+| Flash | 4 Mo (SPI flash) |
+| Wi-Fi | 802.11 b/g/n intégré |
+| Bluetooth | BLE 4.2 (Classic & Low Energy) |
+| Connection USB | USB-C natif avec CH9102F (remplace CP2104) |
+| Régulateur de tension | 3.3 V 500 mA (LDO, faible bruit) |
+| GPIO | 21 broches utilisables, dont : UART, I2C, SPI, ADC, DAC, PWM, etc. |
+| Alimentation | Via USB-C ou LiPo (3.7 V) avec chargeur intégré |
+| Connecteur LiPo | JST-PH 2 mm avec recharge automatique |
+| Dimensions | 51 x 23 mm |
+
