@@ -64,3 +64,6 @@ void loop() {
   delay(1000);
 }
 
+### Raison de son utilisation dans le projet
+Il permet de mesurer en même temps la tension, le courant et la puissance.
+
