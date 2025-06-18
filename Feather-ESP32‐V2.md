@@ -20,6 +20,31 @@ Le Feather ESP32 V2 est une carte de développement compacte et puissante basée
 Le mode deep-sleep permet au feather d'éteindre certaines de ses fonctionnalité (comme la communication par WIFI).
 Lorsque qu'il entre dans cette état il est possible de le "réveiller" soit avec un minuteur soit directement en envoyant un signal. 
 
+Voici un exemple de code qui permet d'entrer et de sortir du deep-sleep
+
+    ina260.setAlertType(INA260_ALERT_UNDERVOLTAGE); 
+    ina260.setAlertLimit(100.0);  // mV
+  
+    esp_sleep_enable_ext0_wakeup(GPIO_NUM_33, 1);  // Se réveille quand GPIO 33 est HIGH
+
+    ...
+
+    if (ina260.readBusVoltage() < 100.0) {
+      if (!lowPower) {
+        lowPowerStartTime = millis();
+        lowPower = true;
+      } else if (millis() - lowPowerStartTime >= 60000) {
+        Serial.println("Power has been below 100mW for 1 minute. Entering deep sleep.");
+      
+        delay(100);
+
+        // configuration de la source de réveille
+        //esp_sleep_enable_ext0_wakeup(GPIO_NUM_33, 0);  // ALERT or button pin, LOW trigger
+
+        // dodo
+        esp_deep_sleep_start();
+     }
+
 ### Raison de son utilisation dans le projet
 
 Le feather ESP32-V2 comporte plusieurs fonctionnalité qui le rendent avantageux dans ce cas de figure: 
