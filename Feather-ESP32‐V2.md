@@ -15,6 +15,11 @@ Le Feather ESP32 V2 est une carte de développement compacte et puissante basée
 | Connecteur LiPo | JST-PH 2 mm avec recharge automatique |
 | Dimensions | 51 x 23 mm |
 
+### Mode deep-sleep
+
+Le mode deep-sleep permet au feather d'éteindre certaines de ses fonctionnalité (comme la communication par WIFI).
+Lorsque qu'il entre dans cette état il est possible de le "réveiller" soit avec un minuteur soit directement en envoyant un signal. 
+
 ### Raison de son utilisation dans le projet
 
 Le feather ESP32-V2 comporte plusieurs fonctionnalité qui le rendent avantageux dans ce cas de figure: 
