@@ -21,7 +21,7 @@ Le mode deep-sleep permet au feather d'éteindre certaines de ses fonctionnalit�
 Lorsque qu'il entre dans cette état il est possible de le "réveiller" soit avec un minuteur soit directement en envoyant un signal. 
 
 Voici un exemple de code qui permet d'entrer et de sortir du deep-sleep
-
+```cpp
     ina260.setAlertType(INA260_ALERT_UNDERVOLTAGE); 
     ina260.setAlertLimit(100.0);  // mV
   
@@ -44,7 +44,7 @@ Voici un exemple de code qui permet d'entrer et de sortir du deep-sleep
         // dodo
         esp_deep_sleep_start();
      }
-
+```
 ### Raison de son utilisation dans le projet
 
 Le feather ESP32-V2 comporte plusieurs fonctionnalité qui le rendent avantageux dans ce cas de figure: 
