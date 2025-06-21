@@ -60,3 +60,27 @@ R2 = 7.5kΩ
 - Toujours vérifier que `Vout` ne dépasse pas la **tension maximale admissible** de l’entrée analogique (3.3 V pour ESP32, 5 V pour Arduino UNO, etc.).
 
 ---
+
+
+## Exemple de code
+``` cpp
+const int sensorPin = A0; // Pin connecté au capteur
+const float referenceVoltage = 5.0; // Voltage de référence du microcontrôleur (5v pour un arduino)
+const int resolution = 1023; // 10-bit ADC resolution (0-1023)
+
+void setup() {
+    Serial.begin(115200); //Serial à 115200 baud
+}
+
+void loop() {
+    int sensorValue = analogRead(sensorPin); //lire l'entrée analogique
+    float voltage = (sensorValue * referenceVoltage) / resolution; // convertir en voltage
+    
+    Serial.print("Voltage: ");
+    Serial.print(voltage);
+    Serial.println(" V");
+    
+    delay(500); 
+}
+```
+Cette exemple est disponibe sous le nom voltmetre_mega.ino
