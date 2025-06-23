@@ -5,7 +5,6 @@
 - Microcontrôleur compatible WiFi (ex: Feather ESP32, ESP8266)
 - Connexion Internet (WiFi)
 - Compte Google avec un projet Firebase
-- Capteur (ex: température, humidité, etc.) — optionnel
 
 ---
 
