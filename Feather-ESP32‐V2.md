@@ -15,6 +15,38 @@ Le Feather ESP32 V2 est une carte de développement compacte et puissante basée
 | Connecteur LiPo | JST-PH 2 mm avec recharge automatique |
 | Dimensions | 51 x 23 mm |
 
+### Configuration Wi-Fi
+
+La puce ESP32 permet de se connecter à un réseau Wi-Fi grâce à différents protocoles. Dans le cas ce projet, il sera nécessaire de se connecter grâce au protocole WPA2 Entreprise. Voici un exemple de code qui explique comment y parvenir: 
+```cpp
+#include <WiFi.h>
+#include <esp_wpa2.h>
+#include <WiFiUdp.h>
+
+#include <credentials.h>
+
+void connectToWPA2() {
+  WiFi.disconnect(true);  // Deconnexion de tout autre appareil
+  WiFi.mode(WIFI_STA);
+
+  esp_wifi_sta_wpa2_ent_enable();
+  esp_wifi_sta_wpa2_ent_set_identity((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
+  esp_wifi_sta_wpa2_ent_set_username((uint8_t *)EAP_IDENTITY, strlen(EAP_IDENTITY));
+  esp_wifi_sta_wpa2_ent_set_password((uint8_t *)EAP_PASSWORD, strlen(EAP_PASSWORD));
+
+  WiFi.begin(WIFI_SSID);
+
+  Serial.print("Connecting to WPA2 Enterprise WiFi");
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+  }
+  Serial.println("\nConnected.");
+}
+```
+
+Attention, dans le cas ci-dessus, les variables EAP_IDENTITY, EAP_PASSWORD et WIFI_SSID ont été définies dans le fichier credentials.h pour des raisons de sécurité.
+
 ### Mode deep-sleep
 
 Le mode deep-sleep permet au feather d'éteindre certaines de ses fonctionnalité (comme la communication par WIFI).
